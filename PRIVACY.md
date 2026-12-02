@@ -12,7 +12,7 @@ Kẹp Sách Tab là extension cho trình duyệt giúp hiển thị và quản l
 - Một số cài đặt: dải dấu trang đang ẩn hay hiện, bạn đã xem hướng dẫn lần đầu hay chưa.
 
 **Những điều extension KHÔNG làm**
-- Không gửi bất kỳ dữ liệu nào ra khỏi máy bạn. Extension không có máy chủ và không kết nối Internet.
+- Không gửi dữ liệu của bạn ra khỏi máy. Extension không có máy chủ riêng. Kết nối mạng duy nhất là tải biểu tượng (favicon) của các trang trong nhóm từ chính trang web đó, giống như thanh tab của trình duyệt.
 - Không đọc nội dung trang web. Trên mỗi trang, extension chỉ hiển thị dải dấu trang và đọc vị trí cuộn (bạn đang cuộn tới đâu).
 - Không bán, chia sẻ hay chuyển dữ liệu cho bất kỳ ai.
 - Không dùng dữ liệu cho quảng cáo, đánh giá tín dụng hay bất kỳ mục đích nào khác ngoài tính năng của extension.
@@ -34,7 +34,7 @@ Kẹp Sách Tab ("Tab Bookmark Clip") is a browser extension that shows and mana
 - Settings: whether the bookmark strip is hidden, and whether you have seen the first-run guide.
 
 **What the extension does NOT do**
-- It never sends any data off your device. It has no server and makes no network requests.
+- It never sends your data off your device. It has no server of its own. The only network requests are loading the favicons of pages in your groups from those websites, as the browser's own tab strip does.
 - It does not read page content. On each page it only displays the bookmark strip and reads the scroll position.
 - It does not sell, share or transfer data to anyone.
 - It does not use data for advertising, creditworthiness or any purpose other than its own features.
