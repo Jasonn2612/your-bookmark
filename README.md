@@ -1,82 +1,87 @@
-# Kẹp Sách Tab
+# Your Bookmark
 
-Extension cho **Microsoft Edge** và **Google Chrome**: mỗi nhóm tab trở thành một mẩu giấy đánh dấu dính ở mép phải màn hình, giống dấu trang thò ra khỏi cuốn sách. Rê chuột vào để xem tab, cất cả nhóm lại khi chưa cần, và mở lại đúng chỗ đang đọc.
+**English** · [Tiếng Việt](README.vi.md)
 
-![Kẹp Sách Tab ở chế độ sáng và tối](docs/screenshot.png)
+An extension for **Microsoft Edge** and **Google Chrome** that turns every tab group into a paper bookmark sticking out of the right edge of your screen, like the flags poking out of a book. Hover to see the tabs, clip a whole group away when you don't need it, and pick up exactly where you left off.
 
-## Tính năng
-- **Dải dấu trang** ở mép phải: bình thường chỉ hiện chữ cái đầu, rê chuột vào thì hiện tên nhóm.
-- **Xem tab trong nhóm** bằng cách rê chuột, bấm để ghim thẻ lại. Rê chuột lên nút nào cũng có **tooltip** giải thích.
-- **Đọc**: mở một nhóm, gấp gọn các nhóm khác, nhảy tới tab đang đọc dở.
-- **Kẹp**: cất cả nhóm, đóng tab cho gọn, nhớ vị trí đang đọc của từng tab. Nhóm từ 10 tab trở lên sẽ hỏi lại trước.
-- **Đọc tiếp**: mở lại cả nhóm đúng tên, đúng màu, cuộn về chỗ cũ.
-- **Bỏ nhóm**: hủy nhóm nhưng **giữ nguyên các tab**, không bao giờ mất tab.
-- **Xóa**: xóa hẳn một nhóm đã kẹp.
-- **Hoàn tác 8 giây** sau mỗi lần Kẹp, Bỏ nhóm, Xóa.
-- **Trang Kệ sách**: xem mọi nhóm đã kẹp ở một chỗ (chuột phải icon extension, chọn "Mở Kệ sách").
-- **Hướng dẫn 3 bước** hiện một lần khi mới cài.
-- **Gom trang rời** thành nhóm, **đổi tên**, **đổi màu** ngay trên dải.
-- Đồng bộ hai chiều với nhóm tab có sẵn của trình duyệt.
-- Tự đổi sáng/tối theo máy, tự ẩn khi xem video toàn màn hình.
+![Your Bookmark](docs/screenshot-en.png)
 
-## Cài đặt (khoảng 1 phút)
-1. Vào mục **Releases** ở cột bên phải trang này, chọn bản mới nhất, tải file **Kep-Sach-Tab-vX.X.zip** trong phần **Assets**.
-2. Giải nén vào một thư mục **cố định**, ví dụ `Documents/Extensions/kep-sach-tab`. Đừng xóa hay di chuyển thư mục này sau khi cài.
-3. Mở `edge://extensions` (Edge) hoặc `chrome://extensions` (Chrome).
-4. Bật **Developer mode**.
-5. Bấm **Load unpacked** và chọn thư mục vừa giải nén (thư mục có file `manifest.json`).
-6. Nhấn **F5** ở các tab đang mở để dải dấu trang hiện ra.
+The interface follows your browser language: Vietnamese browsers see Vietnamese, everyone else sees English.
 
-Trình duyệt có thể nhắc bạn đang dùng extension ở chế độ nhà phát triển. Đó là bình thường với extension cài ngoài cửa hàng.
+## Features
+- **Bookmark strip** on the right edge: shows the group's first letter, and its full name on hover.
+- **Peek at the tabs** in a group by hovering; click to pin the card open. Every button has a **tooltip**.
+- **Read**: open one group, collapse the others, and jump to the tab you were reading.
+- **Clip**: put a whole group away, close its tabs, and remember your reading position in each tab. Groups with 10 or more tabs ask first.
+- **Continue**: reopen the group with the same name and color, scrolled back to where you were.
+- **Ungroup**: remove the group but **keep all its tabs**. You never lose tabs.
+- **Delete**: permanently remove a clipped group.
+- **8-second Undo** after every Clip, Ungroup and Delete.
+- **Shelf page**: all your clipped groups in one place (right-click the extension icon, then "Open Shelf").
+- **3-step guide** shown once, on first install.
+- **Group loose tabs**, **rename** and **recolor** right from the strip.
+- Two-way sync with the browser's own tab groups.
+- Follows light/dark mode, hides itself in fullscreen video.
 
-**Lưu ý hay gặp**
-- Không bấm đúp file zip để "cài" như cài app: trình duyệt chỉ nhận **thư mục đã giải nén**.
-- Trong mục Releases, tải file **Kep-Sach-Tab-vX.X.zip** ở phần Assets, không phải "Source code (zip)".
-- Báo lỗi *"Manifest file is missing"*: bạn đang chọn thư mục ngoài. Hãy chọn đúng thư mục mà mở ra thấy ngay `manifest.json` (giải nén đôi khi tạo thư mục lồng nhau).
+## Install (about 1 minute)
+1. Open **Releases** in the right column of this page, pick the latest one, and download **Your-Bookmark-vX.X.zip** under **Assets**.
+2. Unzip it into a **permanent** folder, e.g. `Documents/Extensions/your-bookmark`. Don't delete or move this folder after installing.
+3. Open `edge://extensions` (Edge) or `chrome://extensions` (Chrome).
+4. Turn on **Developer mode**.
+5. Click **Load unpacked** and choose the unzipped folder (the one containing `manifest.json`).
+6. Press **F5** on your open tabs so the strip appears.
 
-## Cập nhật lên bản mới
-1. Tải bản mới, giải nén **đè lên** thư mục cũ.
-2. Vào `edge://extensions`, bấm nút **Reload (↻)** của Kẹp Sách Tab.
-3. Nhấn **F5** ở các tab đang mở.
+Your browser may remind you that you're using an extension in developer mode. That's normal for extensions installed outside the store.
 
-Các nhóm đã kẹp vẫn được giữ nguyên.
+**Common pitfalls**
+- Don't double-click the zip to "install" it: the browser only accepts the **unzipped folder**.
+- In Releases, download **Your-Bookmark-vX.X.zip** under Assets, not "Source code (zip)".
+- *"Manifest file is missing"*: you picked the outer folder. Choose the folder that shows `manifest.json` right away (unzipping sometimes creates a nested folder).
 
-## Cách dùng
-| Thao tác | Kết quả |
+## Update to a new version
+1. Download the new version and unzip it **over** the old folder.
+2. In `edge://extensions`, click **Reload (↻)** on Your Bookmark.
+3. Press **F5** on your open tabs.
+
+Your clipped groups are kept.
+
+## How to use
+| Action | Result |
 |---|---|
-| Rê chuột vào dải | Dấu trang trượt ra, hiện tên nhóm |
-| Rê vào một dấu trang | Thẻ danh sách tab hiện ra |
-| Bấm vào dấu trang | Ghim thẻ. Bấm × hoặc bấm ra ngoài để đóng |
-| **Kẹp** | Cất nhóm, đóng tab. Nhóm chuyển thành dấu trang mờ |
-| **Đọc tiếp** (trên dấu trang mờ) | Mở lại cả nhóm, cuộn về chỗ đang đọc |
-| **Bỏ nhóm** | Hủy nhóm, các tab vẫn còn (nhóm đã kẹp thì mở lại dạng tab rời) |
-| **Xóa** (chữ đỏ, chỉ ở nhóm đã kẹp) | Xóa hẳn. Có 8 giây để Hoàn tác |
-| Nhấp đúp tên nhóm | Đổi tên |
-| Bấm biểu tượng bookmark trên thẻ | Đổi màu |
-| **Alt+B** hoặc bấm icon extension | Ẩn/hiện dải dấu trang |
-| Chuột phải icon extension | "Mở Kệ sách", "Xem lại hướng dẫn" |
+| Hover the strip | Bookmarks slide out and show group names |
+| Hover a bookmark | The tab list card appears |
+| Click a bookmark | Pins the card. Click × or outside to close |
+| **Clip** | Puts the group away and closes its tabs. It becomes a faded bookmark |
+| **Continue** (on a faded bookmark) | Reopens the whole group, scrolled to where you were |
+| **Ungroup** | Removes the group, tabs stay open (a clipped group reopens as loose tabs) |
+| **Delete** (red, clipped groups only) | Removes it for good. You have 8 seconds to Undo |
+| Double-click a group name | Rename |
+| Click the bookmark icon on the card | Change color |
+| **Alt+B** or click the extension icon | Show/hide the strip |
+| Right-click the extension icon | "Open Shelf", "Show the guide again" |
 
-**Lỡ tay?** Ngay sau khi Kẹp, Bỏ nhóm hay Xóa, góc dưới màn hình có nút **Hoàn tác** trong 8 giây. Các nhóm đã kẹp luôn nằm ở dấu trang mờ và ở trang Kệ sách.
+**Oops?** Right after Clip, Ungroup or Delete, an **Undo** button appears at the bottom of the screen for 8 seconds. Clipped groups always stay as faded bookmarks and on the Shelf page.
 
-## Quyền riêng tư
-Xem đầy đủ tại [PRIVACY.md](PRIVACY.md).
+## Privacy
+Full details in [PRIVACY.md](PRIVACY.md).
 
-- Mọi dữ liệu (danh sách nhóm đã kẹp, lịch sử trang đã xem để nhớ chỗ đọc) **chỉ lưu trên máy bạn**, không gửi đi đâu, không đồng bộ sang máy khác.
-- Extension xin quyền đọc mọi trang web chỉ để hiện dải dấu trang và ghi nhớ vị trí cuộn.
+- All data (your clipped groups, and the pages you've visited so it can remember your reading position) is **stored only on your computer**. Nothing is sent anywhere or synced to other devices.
+- The extension asks to read all websites only to show the strip and remember your scroll position.
 
-## Lỗi đã biết
-| Mã | Mô tả | Cách tránh |
+## Known issues
+| ID | Description | Workaround |
 |---|---|---|
-| BUG-06 | Tab đang "ngủ" (Sleeping tabs của Edge) có thể không nhớ được vị trí đọc khi Kẹp lại. Đang chờ kiểm chứng | Mở tab đó ra xem trước khi Kẹp lại |
-| Giới hạn | Dải không hiện trên trang hệ thống (`edge://`, `chrome://`, trang tab mới, cửa hàng extension) | Trình duyệt chặn mọi extension ở các trang này |
+| BUG-06 | Sleeping tabs (Edge's Sleeping tabs) may not remember the reading position when clipped. Not yet confirmed | Open that tab once before clipping |
+| Limitation | The strip doesn't appear on browser pages (`edge://`, `chrome://`, new tab page, extension store) | Browsers block all extensions there |
 
-Gặp lỗi khác? Tạo một **Issue** trên trang GitHub này, kèm ảnh chụp màn hình.
+Found another bug? Open an **Issue** on this GitHub page with a screenshot.
 
-## Phiên bản
-| Phiên bản | Thay đổi |
+## Versions
+| Version | Changes |
 |---|---|
-| 2.3.3 | Icon mới, chuẩn bị đăng Chrome Web Store |
-| 2.3.2 | Sau phản hồi người dùng thử: "Bỏ" giờ là **Bỏ nhóm, giữ tab**; thêm **Xóa** có Hoàn tác; Hoàn tác cho Kẹp và Bỏ nhóm; hỏi lại khi kẹp từ 10 tab; trang **Kệ sách** (không còn rơi vào tab trống sau khi kẹp nhóm cuối); hướng dẫn lần đầu; tooltip cho mọi nút; menu chuột phải icon; sửa lỗi bấm Kẹp 2 lần |
-| 2.2.0 | Sửa lỗi mất nhóm khi thao tác chồng nhau, dải không chết sau khi cập nhật, Đọc tiếp không dừng giữa chừng |
-| 2.1.0 | Nhớ tab đang đọc qua lần tắt mở trình duyệt, tự ẩn khi toàn màn hình |
-| 2.0.0 | Dải dấu trang nổi ở mép phải |
+| 2.4.0 | English interface, language follows the browser (Vietnamese name: Kẹp Sách Tab). Fixed the guide showing "null" on step 1 |
+| 2.3.3 | New icon, Chrome Web Store prep |
+| 2.3.2 | After tester feedback: "Remove" is now **Ungroup, keep tabs**; new **Delete** with Undo; Undo for Clip and Ungroup; confirm when clipping 10+ tabs; **Shelf** page; first-run guide; tooltips on every button; right-click menu on the icon; fixed double-click Clip |
+| 2.2.0 | Fixed lost groups on overlapping actions, strip survives updates, Continue no longer stops halfway |
+| 2.1.0 | Remembers the reading tab across browser restarts, auto-hides in fullscreen |
+| 2.0.0 | Floating bookmark strip on the right edge |

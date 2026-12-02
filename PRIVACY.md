@@ -1,6 +1,6 @@
 # Chính sách quyền riêng tư / Privacy Policy
 
-**Kẹp Sách Tab** · Cập nhật / Last updated: 02 Dec 2026
+**Your Bookmark** (Kẹp Sách Tab) · Cập nhật / Last updated: 02 Dec 2026
 
 ## Tiếng Việt
 
@@ -26,7 +26,7 @@ Tạo một Issue tại https://github.com/Jasonn2612/your-bookmark/issues
 
 ## English
 
-Kẹp Sách Tab ("Tab Bookmark Clip") is a browser extension that shows and manages tab groups as bookmark flags on the edge of the screen.
+Your Bookmark (Vietnamese name: Kẹp Sách Tab) is a browser extension that shows and manages tab groups as bookmark flags on the edge of the screen.
 
 **Data stored on your device**
 - Groups you "clip" (Kẹp): group name, color, page URLs and titles, favicons, scroll positions and the time you clipped them.

@@ -3,8 +3,12 @@
 
 const COLOR_ORDER = ['grey', 'blue', 'red', 'yellow', 'green', 'pink', 'purple', 'cyan', 'orange'];
 const RECENT_MAX = 500; // số trang gần nhất được nhớ (US-02 BR07)
-const STORE_FULL = 'Không kẹp được, bộ nhớ đã đầy. Hãy bỏ bớt nhóm đã kẹp.';
-const NO_UNDO = { toast: 'Không hoàn tác được nữa: các tab đã được chuyển đi hoặc đã thay đổi.' }; // BUG-13
+// Chữ theo ngôn ngữ trình duyệt (_locales): tiếng Anh mặc định, tiếng Việt cho trình duyệt tiếng Việt
+const t = (k, ...a) => chrome.i18n.getMessage(k, a.map(String)) || k;
+const nTabs = (n) => t(n === 1 ? 'tabsOne' : 'tabsMany', n);
+const nameOf = (x) => x?.title || t('untitled');
+const STORE_FULL = t('storeFull');
+const NO_UNDO = { toast: t('noUndo') }; // BUG-13
 
 // ---------- Hàng đợi ghi bộ nhớ (BUG-02) ----------
 // Mọi thao tác đọc-sửa-ghi trên cùng một khóa chạy lần lượt, đọc bản mới nhất ngay trước khi ghi,
@@ -148,7 +152,7 @@ async function doStash(win, gid) {
   const others = (await chrome.tabs.query({ windowId: win })).filter((t) => t.groupId !== gid && !t.pinned);
   if (!others.length) await chrome.tabs.create({ windowId: win, active: true, url: chrome.runtime.getURL(`kesach.html?just=${book.savedAt}`) });
   await chrome.tabs.remove(tabs.map((t) => t.id));
-  return { toast: `Đã kẹp "${g.title || 'Chưa đặt tên'}"`, undo: { type: 'restore', savedAt: book.savedAt } };
+  return { toast: t('toastClipped', nameOf(g)), undo: { type: 'restore', savedAt: book.savedAt } };
 }
 
 // "Đọc tiếp": mở lại cả nhóm đúng tên, đúng màu, cuộn về chỗ cũ
@@ -162,14 +166,14 @@ async function restoreBook(win, savedAt, asGroup) {
 async function doRestore(win, savedAt, asGroup = true) {
   const { shelf = [] } = await chrome.storage.local.get('shelf');
   const b = shelf.find((x) => x.savedAt === savedAt);
-  if (!b) return { toast: 'Nhóm này không còn trên kệ.' }; // BUG-13: luôn có phản hồi
+  if (!b) return { toast: t('notOnShelf') }; // BUG-13: luôn có phản hồi
   // Mở từng tab; tab nào trình duyệt từ chối mở thì bỏ qua, không làm hỏng cả nhóm (BUG-04)
   const opened = []; // [vị trí trong nhóm đã kẹp, tab mới]
   for (const [i, p] of b.tabs.entries()) {
     try { opened.push([i, await chrome.tabs.create({ windowId: win, url: p.url, active: false })]); } catch { /* bỏ qua tab này */ }
   }
-  const name = b.title || 'Chưa đặt tên';
-  if (!opened.length) return { toast: `Không mở được tab nào của "${name}". Nhóm vẫn được giữ lại.` };
+  const name = nameOf(b);
+  if (!opened.length) return { toast: t('openNone', name) };
   const markPair = opened.find(([i]) => i === b.markIndex) || opened[0];
   await chrome.tabs.update(markPair[1].id, { active: true });
   if (asGroup) {
@@ -183,13 +187,13 @@ async function doRestore(win, savedAt, asGroup = true) {
   // Xóa khỏi kệ trên bản mới nhất, không ghi đè thay đổi xảy ra trong lúc mở tab (BUG-02)
   await editShelf((shelf) => shelf.filter((x) => x.savedAt !== savedAt));
   const failed = b.tabs.length - opened.length;
-  const miss = failed ? `, ${failed} tab không mở được` : '';
+  const miss = failed ? t('failedSuffix', nTabs(failed)) : '';
   if (!asGroup) {
     // Giữ bản sao để Hoàn tác "Bỏ nhóm": cất lại nhóm và đóng các tab vừa mở (US-12 BR03)
     await chrome.storage.session.set({ lastUnstash: { book: b, tabIds: opened.map(([, t]) => t.id) } });
-    return { toast: `Đã bỏ nhóm "${name}", các tab vẫn còn${miss}`, undo: { type: 'undoUnstash', savedAt } };
+    return { toast: t('toastUngrouped', name, miss), undo: { type: 'undoUnstash', savedAt } };
   }
-  return { toast: failed ? `Mở lại "${name}"${miss}.` : `Mở lại "${name}", đọc tiếp thôi!` };
+  return { toast: failed ? t('reopenedFail', name, miss) : t('reopened', name) };
 }
 
 // Hoàn tác "Bỏ nhóm" của nhóm đã kẹp
@@ -199,7 +203,7 @@ async function undoUnstash(savedAt) {
   await editShelf((shelf) => shelf.some((x) => x.savedAt === savedAt) ? shelf : [lastUnstash.book, ...shelf]);
   try { await chrome.tabs.remove(lastUnstash.tabIds); } catch { /* người dùng đã đóng bớt */ }
   await chrome.storage.session.remove('lastUnstash');
-  return { toast: `Đã cất lại "${lastUnstash.book.title || 'Chưa đặt tên'}"` };
+  return { toast: t('restashed', nameOf(lastUnstash.book)) };
 }
 
 // "Bỏ nhóm" của nhóm đang mở: tách tab khỏi nhóm, không đóng tab nào (US-07 BR01)
@@ -209,7 +213,7 @@ async function ungroupLive(win, gid) {
   if (!g || !tabs.length) return;
   await chrome.storage.session.set({ lastUngroup: { title: g.title, color: g.color, tabIds: tabs.map((t) => t.id) } });
   await chrome.tabs.ungroup(tabs.map((t) => t.id));
-  return { toast: `Đã bỏ nhóm "${g.title || 'Chưa đặt tên'}", các tab vẫn còn`, undo: { type: 'undoUngroup' } };
+  return { toast: t('toastUngrouped', nameOf(g), ''), undo: { type: 'undoUngroup' } };
 }
 async function undoUngroup(win) {
   const { lastUngroup } = await chrome.storage.session.get('lastUngroup');
@@ -220,7 +224,7 @@ async function undoUngroup(win) {
   const gid = await chrome.tabs.group({ tabIds: alive, createProperties: { windowId: win } });
   await chrome.tabGroups.update(gid, { title: lastUngroup.title, color: lastUngroup.color });
   await chrome.storage.session.remove('lastUngroup');
-  return { toast: `Đã gom lại "${lastUngroup.title || 'Chưa đặt tên'}"` };
+  return { toast: t('regrouped', nameOf(lastUngroup)) };
 }
 
 // "Xóa": xóa khỏi kệ, giữ bản sao để Hoàn tác trong 8 giây (US-12)
@@ -229,7 +233,7 @@ async function removeBook(savedAt) {
   await editShelf((shelf) => { index = shelf.findIndex((x) => x.savedAt === savedAt); b = shelf[index]; return shelf.filter((x) => x.savedAt !== savedAt); });
   if (!b) return;
   await chrome.storage.session.set({ lastRemoved: { book: b, index } });
-  return { toast: `Đã xóa "${b.title || 'Chưa đặt tên'}"`, undo: { type: 'undoRemove', savedAt } };
+  return { toast: t('deleted', nameOf(b)), undo: { type: 'undoRemove', savedAt } };
 }
 async function undoRemove(savedAt) {
   const { lastRemoved } = await chrome.storage.session.get('lastRemoved');
@@ -239,7 +243,7 @@ async function undoRemove(savedAt) {
     const next = [...shelf]; next.splice(Math.min(lastRemoved.index, next.length), 0, lastRemoved.book); return next; // về đúng vị trí cũ (US-12 BR02)
   });
   await chrome.storage.session.remove('lastRemoved');
-  return { toast: `Đã khôi phục "${lastRemoved.book.title || 'Chưa đặt tên'}"` };
+  return { toast: t('restored', nameOf(lastRemoved.book)) };
 }
 
 // ---------- Hướng dẫn lần đầu (US-14) ----------
@@ -271,8 +275,8 @@ chrome.runtime.onInstalled.addListener(async ({ reason }) => {
     if (!onboard) await chrome.storage.local.set({ onboard: { done: true, shows: 2, tab: null, page: null } });
   }
   chrome.contextMenus.removeAll(() => {
-    chrome.contextMenus.create({ id: 'kesach', title: 'Mở Kệ sách', contexts: ['action'] });
-    chrome.contextMenus.create({ id: 'tour', title: 'Xem lại hướng dẫn', contexts: ['action'] });
+    chrome.contextMenus.create({ id: 'kesach', title: t('menuShelf'), contexts: ['action'] });
+    chrome.contextMenus.create({ id: 'tour', title: t('menuTour'), contexts: ['action'] });
   });
 });
 chrome.contextMenus.onClicked.addListener(({ menuItemId }) => {
@@ -284,8 +288,9 @@ async function gather(win) {
   const loose = (await chrome.tabs.query({ windowId: win })).filter((t) => t.groupId === -1 && !t.pinned);
   if (!loose.length) return;
   const gid = await chrome.tabs.group({ tabIds: loose.map((t) => t.id), createProperties: { windowId: win } });
-  await chrome.tabGroups.update(gid, { title: 'Nhóm mới', color: COLOR_ORDER[Math.floor(Math.random() * COLOR_ORDER.length)] });
-  return { toast: 'Đã gom trang rời thành "Nhóm mới"', open: 'g:' + gid };
+  const title = t('newGroup');
+  await chrome.tabGroups.update(gid, { title, color: COLOR_ORDER[Math.floor(Math.random() * COLOR_ORDER.length)] });
+  return { toast: t('gathered', title), open: 'g:' + gid };
 }
 
 // ---------- Ẩn/hiện dải dấu trang (Alt+B hoặc bấm icon) ----------

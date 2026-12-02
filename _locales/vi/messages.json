@@ -1,0 +1,376 @@
+{
+ "extName": {
+  "message": "Kẹp Sách Tab"
+ },
+ "extDesc": {
+  "message": "Nhóm tab thành những mẩu giấy đánh dấu dính ở mép màn hình. Rê chuột vào để xem tab, kẹp lại và đọc tiếp đúng chỗ."
+ },
+ "actionTitle": {
+  "message": "Ẩn/hiện dấu trang (Alt+B)"
+ },
+ "cmdDesc": {
+  "message": "Ẩn/hiện dải dấu trang"
+ },
+ "untitled": {
+  "message": "Chưa đặt tên"
+ },
+ "tabsOne": {
+  "message": "$p1$ tab",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "tabsMany": {
+  "message": "$p1$ tab",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "undo": {
+  "message": "Hoàn tác"
+ },
+ "agoNow": {
+  "message": "vừa xong"
+ },
+ "agoMin": {
+  "message": "$p1$ phút trước",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "agoHourOne": {
+  "message": "1 giờ trước"
+ },
+ "agoHourMany": {
+  "message": "$p1$ giờ trước",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "agoDayOne": {
+  "message": "1 ngày trước"
+ },
+ "agoDayMany": {
+  "message": "$p1$ ngày trước",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "viewing": {
+  "message": " · đang xem"
+ },
+ "clippedTag": {
+  "message": " · đã kẹp"
+ },
+ "loose": {
+  "message": "Trang rời"
+ },
+ "closeCard": {
+  "message": "Đóng thẻ"
+ },
+ "reading": {
+  "message": "đang đọc"
+ },
+ "closeTab": {
+  "message": "Đóng tab này"
+ },
+ "dblRename": {
+  "message": "Nhấp đúp để đổi tên"
+ },
+ "recolor": {
+  "message": "Đổi màu nhóm"
+ },
+ "stoppedAt": {
+  "message": " · dừng ở: $p1$",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "confirmTitle": {
+  "message": "Kẹp $p1$?",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "confirmBody": {
+  "message": "Các tab sẽ đóng, mở lại bất cứ lúc nào ở dấu trang mờ."
+ },
+ "btnClip": {
+  "message": "Kẹp"
+ },
+ "btnCancel": {
+  "message": "Hủy"
+ },
+ "btnRead": {
+  "message": "Đọc"
+ },
+ "tipRead": {
+  "message": "Mở nhóm này, gấp các nhóm khác và quay về tab đang đọc"
+ },
+ "tipClip": {
+  "message": "Đóng các tab và cất nhóm lại. Mở lại bất cứ lúc nào ở dấu trang mờ"
+ },
+ "btnUngroup": {
+  "message": "Bỏ nhóm"
+ },
+ "tipUngroup": {
+  "message": "Hủy nhóm, các tab vẫn giữ nguyên"
+ },
+ "metaClipped": {
+  "message": "Đã kẹp $p1$ · $p2$",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   },
+   "p2": {
+    "content": "$2"
+   }
+  }
+ },
+ "stopPct": {
+  "message": "Dừng ở \"$p1$\" · $p2$%",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   },
+   "p2": {
+    "content": "$2"
+   }
+  }
+ },
+ "btnContinue": {
+  "message": "Đọc tiếp"
+ },
+ "tipContinue": {
+  "message": "Mở lại cả nhóm và cuộn về chỗ đang đọc"
+ },
+ "tipUnstash": {
+  "message": "Mở lại các tab dạng rời, không gom nhóm"
+ },
+ "btnDelete": {
+  "message": "Xóa"
+ },
+ "tipDelete": {
+  "message": "Xóa hẳn nhóm này. Có 8 giây để hoàn tác"
+ },
+ "looseMeta": {
+  "message": "$p1$ chưa thuộc nhóm nào",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "btnGather": {
+  "message": "Gom thành nhóm"
+ },
+ "tipGather": {
+  "message": "Gom các tab rời thành một nhóm mới"
+ },
+ "guide": {
+  "message": "Hướng dẫn"
+ },
+ "tour1Title": {
+  "message": "Mỗi nhóm tab là một dấu trang"
+ },
+ "tour1Body": {
+  "message": "Các dấu trang dính ở mép phải mọi trang web. Rê chuột vào để xem các tab bên trong, bấm để ghim lại."
+ },
+ "tour2Title": {
+  "message": "Kẹp: cất nhóm lại cho gọn"
+ },
+ "tour2Body": {
+  "message": "Các tab sẽ đóng, nhóm được cất lại. Không mất tab nào, và lỡ tay thì luôn có Hoàn tác."
+ },
+ "tour3Title": {
+  "message": "Nhóm đã kẹp nằm ở dấu trang mờ"
+ },
+ "tour3Body": {
+  "message": "Bấm Đọc tiếp để mở lại đúng chỗ đang đọc. Muốn hủy nhóm mà giữ tab thì bấm Bỏ nhóm."
+ },
+ "stepN": {
+  "message": "Bước $p1$/3",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "skip": {
+  "message": "Bỏ qua"
+ },
+ "next": {
+  "message": "Tiếp"
+ },
+ "done": {
+  "message": "Xong"
+ },
+ "storeFull": {
+  "message": "Không kẹp được, bộ nhớ đã đầy. Hãy bỏ bớt nhóm đã kẹp."
+ },
+ "noUndo": {
+  "message": "Không hoàn tác được nữa: các tab đã được chuyển đi hoặc đã thay đổi."
+ },
+ "toastClipped": {
+  "message": "Đã kẹp \"$p1$\"",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "notOnShelf": {
+  "message": "Nhóm này không còn trên kệ."
+ },
+ "openNone": {
+  "message": "Không mở được tab nào của \"$p1$\". Nhóm vẫn được giữ lại.",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "failedSuffix": {
+  "message": ", $p1$ không mở được",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "toastUngrouped": {
+  "message": "Đã bỏ nhóm \"$p1$\", các tab vẫn còn$p2$",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   },
+   "p2": {
+    "content": "$2"
+   }
+  }
+ },
+ "reopenedFail": {
+  "message": "Mở lại \"$p1$\"$p2$.",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   },
+   "p2": {
+    "content": "$2"
+   }
+  }
+ },
+ "reopened": {
+  "message": "Mở lại \"$p1$\", đọc tiếp thôi!",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "restashed": {
+  "message": "Đã cất lại \"$p1$\"",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "regrouped": {
+  "message": "Đã gom lại \"$p1$\"",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "deleted": {
+  "message": "Đã xóa \"$p1$\"",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "restored": {
+  "message": "Đã khôi phục \"$p1$\"",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "menuShelf": {
+  "message": "Mở Kệ sách"
+ },
+ "menuTour": {
+  "message": "Xem lại hướng dẫn"
+ },
+ "newGroup": {
+  "message": "Nhóm mới"
+ },
+ "gathered": {
+  "message": "Đã gom trang rời thành \"$p1$\"",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "shelfTitle": {
+  "message": "Kệ sách"
+ },
+ "shelfCountOne": {
+  "message": "1 nhóm đã kẹp"
+ },
+ "shelfCountMany": {
+  "message": "$p1$ nhóm đã kẹp",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "bannerTitle": {
+  "message": "Đã cất \"$p1$\".",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "bannerBody": {
+  "message": " Không tab nào bị mất. Các nhóm đã cất nằm ở đây và ở dấu trang mờ bên mép phải mọi trang web."
+ },
+ "bookMeta": {
+  "message": "$p1$ · kẹp $p2$",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   },
+   "p2": {
+    "content": "$2"
+   }
+  }
+ },
+ "emptyShelf": {
+  "message": "Kệ sách đang trống. Bấm \"Kẹp\" trên một dấu trang để cất nhóm vào đây."
+ },
+ "shelfHint": {
+  "message": "Mở trang này bất cứ lúc nào: chuột phải icon Kẹp Sách Tab, chọn \"Mở Kệ sách\"."
+ }
+}

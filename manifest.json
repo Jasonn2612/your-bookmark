@@ -1,25 +1,53 @@
 {
   "manifest_version": 3,
-  "name": "Kẹp Sách Tab",
-  "description": "Nhóm tab thành những mẩu giấy đánh dấu dính ở mép màn hình. Rê chuột vào để xem tab, kẹp lại và đọc tiếp đúng chỗ.",
-  "version": "2.3.3",
-  "permissions": ["tabs", "tabGroups", "storage", "scripting", "contextMenus"],
-  "host_permissions": ["<all_urls>"],
-  "background": { "service_worker": "background.js" },
-  "content_scripts": [{
-    "matches": ["<all_urls>"],
-    "js": ["content.js"],
-    "run_at": "document_idle"
-  }],
-  "action": {
-    "default_title": "Ẩn/hiện dấu trang (Alt+B)",
-    "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png" }
+  "name": "__MSG_extName__",
+  "description": "__MSG_extDesc__",
+  "version": "2.4.0",
+  "default_locale": "en",
+  "permissions": [
+    "tabs",
+    "tabGroups",
+    "storage",
+    "scripting",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
   },
-  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "__MSG_actionTitle__",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
   "commands": {
     "toggle-bookmarks": {
-      "suggested_key": { "default": "Alt+B" },
-      "description": "Ẩn/hiện dải dấu trang"
+      "suggested_key": {
+        "default": "Alt+B"
+      },
+      "description": "__MSG_cmdDesc__"
     }
   }
 }

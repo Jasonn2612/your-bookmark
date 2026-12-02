@@ -1,0 +1,376 @@
+{
+ "extName": {
+  "message": "Your Bookmark"
+ },
+ "extDesc": {
+  "message": "Turn tab groups into bookmark flags on the edge of the screen. Hover to see tabs, clip groups away, pick up where you left off."
+ },
+ "actionTitle": {
+  "message": "Show/hide bookmarks (Alt+B)"
+ },
+ "cmdDesc": {
+  "message": "Show/hide the bookmark strip"
+ },
+ "untitled": {
+  "message": "Untitled"
+ },
+ "tabsOne": {
+  "message": "$p1$ tab",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "tabsMany": {
+  "message": "$p1$ tabs",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "undo": {
+  "message": "Undo"
+ },
+ "agoNow": {
+  "message": "just now"
+ },
+ "agoMin": {
+  "message": "$p1$ min ago",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "agoHourOne": {
+  "message": "1 hour ago"
+ },
+ "agoHourMany": {
+  "message": "$p1$ hours ago",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "agoDayOne": {
+  "message": "1 day ago"
+ },
+ "agoDayMany": {
+  "message": "$p1$ days ago",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "viewing": {
+  "message": " · viewing"
+ },
+ "clippedTag": {
+  "message": " · clipped"
+ },
+ "loose": {
+  "message": "Loose tabs"
+ },
+ "closeCard": {
+  "message": "Close"
+ },
+ "reading": {
+  "message": "reading"
+ },
+ "closeTab": {
+  "message": "Close this tab"
+ },
+ "dblRename": {
+  "message": "Double-click to rename"
+ },
+ "recolor": {
+  "message": "Change group color"
+ },
+ "stoppedAt": {
+  "message": " · stopped at: $p1$",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "confirmTitle": {
+  "message": "Clip $p1$?",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "confirmBody": {
+  "message": "The tabs will close. Reopen them anytime from the faded bookmark."
+ },
+ "btnClip": {
+  "message": "Clip"
+ },
+ "btnCancel": {
+  "message": "Cancel"
+ },
+ "btnRead": {
+  "message": "Read"
+ },
+ "tipRead": {
+  "message": "Open this group, collapse the others and go back to the tab you were reading"
+ },
+ "tipClip": {
+  "message": "Close the tabs and store the group. Reopen them anytime from the faded bookmark"
+ },
+ "btnUngroup": {
+  "message": "Ungroup"
+ },
+ "tipUngroup": {
+  "message": "Remove the group, keep all the tabs"
+ },
+ "metaClipped": {
+  "message": "Clipped $p1$ · $p2$",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   },
+   "p2": {
+    "content": "$2"
+   }
+  }
+ },
+ "stopPct": {
+  "message": "Stopped at \"$p1$\" · $p2$%",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   },
+   "p2": {
+    "content": "$2"
+   }
+  }
+ },
+ "btnContinue": {
+  "message": "Continue"
+ },
+ "tipContinue": {
+  "message": "Reopen the whole group and scroll back to where you stopped"
+ },
+ "tipUnstash": {
+  "message": "Reopen the tabs without a group"
+ },
+ "btnDelete": {
+  "message": "Delete"
+ },
+ "tipDelete": {
+  "message": "Delete this group for good. You have 8 seconds to undo"
+ },
+ "looseMeta": {
+  "message": "$p1$ not in any group",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "btnGather": {
+  "message": "Group them"
+ },
+ "tipGather": {
+  "message": "Put all loose tabs into a new group"
+ },
+ "guide": {
+  "message": "Guide"
+ },
+ "tour1Title": {
+  "message": "Each tab group is a bookmark"
+ },
+ "tour1Body": {
+  "message": "Bookmarks stick to the right edge of every web page. Hover to see the tabs inside, click to pin."
+ },
+ "tour2Title": {
+  "message": "Clip: store a group to tidy up"
+ },
+ "tour2Body": {
+  "message": "The tabs close and the group is stored. No tab is lost, and you can always Undo."
+ },
+ "tour3Title": {
+  "message": "Clipped groups live in faded bookmarks"
+ },
+ "tour3Body": {
+  "message": "Click Continue to reopen right where you stopped. To remove a group but keep its tabs, click Ungroup."
+ },
+ "stepN": {
+  "message": "Step $p1$/3",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "skip": {
+  "message": "Skip"
+ },
+ "next": {
+  "message": "Next"
+ },
+ "done": {
+  "message": "Done"
+ },
+ "storeFull": {
+  "message": "Couldn't clip: storage is full. Delete some clipped groups."
+ },
+ "noUndo": {
+  "message": "Can't undo anymore: the tabs were moved or changed."
+ },
+ "toastClipped": {
+  "message": "Clipped \"$p1$\"",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "notOnShelf": {
+  "message": "This group is no longer on the shelf."
+ },
+ "openNone": {
+  "message": "Couldn't open any tab of \"$p1$\". The group was kept.",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "failedSuffix": {
+  "message": ", $p1$ couldn't open",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "toastUngrouped": {
+  "message": "Ungrouped \"$p1$\", the tabs are still here$p2$",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   },
+   "p2": {
+    "content": "$2"
+   }
+  }
+ },
+ "reopenedFail": {
+  "message": "Reopened \"$p1$\"$p2$.",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   },
+   "p2": {
+    "content": "$2"
+   }
+  }
+ },
+ "reopened": {
+  "message": "Reopened \"$p1$\". Pick up where you left off!",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "restashed": {
+  "message": "Stored \"$p1$\" again",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "regrouped": {
+  "message": "Regrouped \"$p1$\"",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "deleted": {
+  "message": "Deleted \"$p1$\"",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "restored": {
+  "message": "Restored \"$p1$\"",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "menuShelf": {
+  "message": "Open Shelf"
+ },
+ "menuTour": {
+  "message": "Show the guide again"
+ },
+ "newGroup": {
+  "message": "New group"
+ },
+ "gathered": {
+  "message": "Grouped loose tabs into \"$p1$\"",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "shelfTitle": {
+  "message": "Shelf"
+ },
+ "shelfCountOne": {
+  "message": "1 clipped group"
+ },
+ "shelfCountMany": {
+  "message": "$p1$ clipped groups",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "bannerTitle": {
+  "message": "Stored \"$p1$\".",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "bannerBody": {
+  "message": " No tab was lost. Clipped groups live here and in the faded bookmarks on the right edge of every web page."
+ },
+ "bookMeta": {
+  "message": "$p1$ · clipped $p2$",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   },
+   "p2": {
+    "content": "$2"
+   }
+  }
+ },
+ "emptyShelf": {
+  "message": "The shelf is empty. Click \"Clip\" on a bookmark to store a group here."
+ },
+ "shelfHint": {
+  "message": "Open this page anytime: right-click the extension icon and choose \"Open Shelf\"."
+ }
+}
