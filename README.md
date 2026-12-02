@@ -6,10 +6,15 @@ Extension cho **Microsoft Edge** và **Google Chrome**: mỗi nhóm tab trở th
 
 ## Tính năng
 - **Dải dấu trang** ở mép phải: bình thường chỉ hiện chữ cái đầu, rê chuột vào thì hiện tên nhóm.
-- **Xem tab trong nhóm** bằng cách rê chuột, bấm để ghim thẻ lại.
+- **Xem tab trong nhóm** bằng cách rê chuột, bấm để ghim thẻ lại. Rê chuột lên nút nào cũng có **tooltip** giải thích.
 - **Đọc**: mở một nhóm, gấp gọn các nhóm khác, nhảy tới tab đang đọc dở.
-- **Kẹp lại**: cất cả nhóm, đóng tab cho gọn, nhớ vị trí đang đọc của từng tab.
+- **Kẹp**: cất cả nhóm, đóng tab cho gọn, nhớ vị trí đang đọc của từng tab. Nhóm từ 10 tab trở lên sẽ hỏi lại trước.
 - **Đọc tiếp**: mở lại cả nhóm đúng tên, đúng màu, cuộn về chỗ cũ.
+- **Bỏ nhóm**: hủy nhóm nhưng **giữ nguyên các tab**, không bao giờ mất tab.
+- **Xóa**: xóa hẳn một nhóm đã kẹp.
+- **Hoàn tác 8 giây** sau mỗi lần Kẹp, Bỏ nhóm, Xóa.
+- **Trang Kệ sách**: xem mọi nhóm đã kẹp ở một chỗ (chuột phải icon extension, chọn "Mở Kệ sách").
+- **Hướng dẫn 3 bước** hiện một lần khi mới cài.
 - **Gom trang rời** thành nhóm, **đổi tên**, **đổi màu** ngay trên dải.
 - Đồng bộ hai chiều với nhóm tab có sẵn của trình duyệt.
 - Tự đổi sáng/tối theo máy, tự ẩn khi xem video toàn màn hình.
@@ -42,9 +47,16 @@ Các nhóm đã kẹp vẫn được giữ nguyên.
 | Rê chuột vào dải | Dấu trang trượt ra, hiện tên nhóm |
 | Rê vào một dấu trang | Thẻ danh sách tab hiện ra |
 | Bấm vào dấu trang | Ghim thẻ. Bấm × hoặc bấm ra ngoài để đóng |
+| **Kẹp** | Cất nhóm, đóng tab. Nhóm chuyển thành dấu trang mờ |
+| **Đọc tiếp** (trên dấu trang mờ) | Mở lại cả nhóm, cuộn về chỗ đang đọc |
+| **Bỏ nhóm** | Hủy nhóm, các tab vẫn còn (nhóm đã kẹp thì mở lại dạng tab rời) |
+| **Xóa** (chữ đỏ, chỉ ở nhóm đã kẹp) | Xóa hẳn. Có 8 giây để Hoàn tác |
 | Nhấp đúp tên nhóm | Đổi tên |
 | Bấm biểu tượng bookmark trên thẻ | Đổi màu |
 | **Alt+B** hoặc bấm icon extension | Ẩn/hiện dải dấu trang |
+| Chuột phải icon extension | "Mở Kệ sách", "Xem lại hướng dẫn" |
+
+**Lỡ tay?** Ngay sau khi Kẹp, Bỏ nhóm hay Xóa, góc dưới màn hình có nút **Hoàn tác** trong 8 giây. Các nhóm đã kẹp luôn nằm ở dấu trang mờ và ở trang Kệ sách.
 
 ## Quyền riêng tư
 - Mọi dữ liệu (danh sách nhóm đã kẹp, lịch sử trang đã xem để nhớ chỗ đọc) **chỉ lưu trên máy bạn**, không gửi đi đâu, không đồng bộ sang máy khác.
@@ -53,7 +65,6 @@ Các nhóm đã kẹp vẫn được giữ nguyên.
 ## Lỗi đã biết
 | Mã | Mô tả | Cách tránh |
 |---|---|---|
-| BUG-07 | Bấm **Kẹp lại** 2 lần thật nhanh thì nhóm bị lưu 2 lần | Bấm **Bỏ** ở bản thừa |
 | BUG-06 | Tab đang "ngủ" (Sleeping tabs của Edge) có thể không nhớ được vị trí đọc khi Kẹp lại. Đang chờ kiểm chứng | Mở tab đó ra xem trước khi Kẹp lại |
 | Giới hạn | Dải không hiện trên trang hệ thống (`edge://`, `chrome://`, trang tab mới, cửa hàng extension) | Trình duyệt chặn mọi extension ở các trang này |
 
@@ -62,6 +73,7 @@ Gặp lỗi khác? Tạo một **Issue** trên trang GitHub này, kèm ảnh ch�
 ## Phiên bản
 | Phiên bản | Thay đổi |
 |---|---|
+| 2.3.2 | Sau phản hồi người dùng thử: "Bỏ" giờ là **Bỏ nhóm, giữ tab**; thêm **Xóa** có Hoàn tác; Hoàn tác cho Kẹp và Bỏ nhóm; hỏi lại khi kẹp từ 10 tab; trang **Kệ sách** (không còn rơi vào tab trống sau khi kẹp nhóm cuối); hướng dẫn lần đầu; tooltip cho mọi nút; menu chuột phải icon; sửa lỗi bấm Kẹp 2 lần |
 | 2.2.0 | Sửa lỗi mất nhóm khi thao tác chồng nhau, dải không chết sau khi cập nhật, Đọc tiếp không dừng giữa chừng |
 | 2.1.0 | Nhớ tab đang đọc qua lần tắt mở trình duyệt, tự ẩn khi toàn màn hình |
 | 2.0.0 | Dải dấu trang nổi ở mép phải |

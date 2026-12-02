@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "Kẹp Sách Tab",
   "description": "Nhóm tab thành những mẩu giấy đánh dấu dính ở mép màn hình. Rê chuột vào để xem tab, kẹp lại và đọc tiếp đúng chỗ.",
-  "version": "2.2.0",
-  "permissions": ["tabs", "tabGroups", "storage", "scripting"],
+  "version": "2.3.2",
+  "permissions": ["tabs", "tabGroups", "storage", "scripting", "contextMenus"],
   "host_permissions": ["<all_urls>"],
   "background": { "service_worker": "background.js" },
   "content_scripts": [{

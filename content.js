@@ -11,8 +11,8 @@
   :host { --ink: light-dark(#1d1d1f, #f5f5f7); --muted: light-dark(#6e6e73, #98989d); --sep: light-dark(rgba(60,60,67,.18), rgba(235,235,245,.18));
           --card: light-dark(rgba(255,255,255,.86), rgba(36,36,38,.84)); --solid: light-dark(#fff, #1c1c1e);
           --fill: light-dark(rgba(120,120,128,.14), rgba(120,120,128,.28)); --loose: light-dark(#e5e5ea, #3a3a3c);
-          --blue: light-dark(#007aff, #0a84ff); --spring: cubic-bezier(.2,.9,.25,1.1); }
-  .strip, .card, .toast { font: 14px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+          --blue: light-dark(#007aff, #0a84ff); --fill2: light-dark(rgba(120,120,128,.24), rgba(120,120,128,.4)); --spring: cubic-bezier(.2,.9,.25,1.1); }
+  .strip, .card, .toast, .coach { font: 14px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
           letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; color: var(--ink); text-align: left; }
   * { box-sizing: border-box; }
   button { font: inherit; letter-spacing: inherit; cursor: pointer; }
@@ -80,7 +80,37 @@
   .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 10px); max-width: 90vw; padding: 9px 16px; border-radius: 999px;
            background: rgba(30,30,32,.8); color: #fff; font-size: 13px; font-weight: 500; opacity: 0; pointer-events: none;
            -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); transition: .3s var(--spring); }
-  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  .toast { display: flex; align-items: center; gap: 12px; }
+  .toast .undo { border: 0; border-radius: 999px; padding: 0 12px; height: 28px; font-size: 13px; font-weight: 600; background: rgba(255,255,255,.14); color: #64d2ff; }
+  .btn.danger { background: none; color: light-dark(#ff3b30, #ff453a); padding: 0 6px; margin-left: auto; }
+  .btn.danger:hover { background: color-mix(in srgb, #ff3b30 10%, transparent); }
+  .confirm { margin: 14px 0 6px; padding: 12px 14px; border-radius: 12px; background: color-mix(in srgb, var(--c) 14%, transparent); }
+  .confirm b { display: block; font-size: 14px; }
+  .confirm p { margin: 2px 0 10px; font-size: 13px; color: var(--muted); }
+  .tip { position: fixed; z-index: 3; max-width: 240px; padding: 8px 10px; border-radius: 10px; background: rgba(30,30,32,.94); color: #fff;
+         font: 500 12px/1.35 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+         box-shadow: 0 8px 20px -8px rgba(0,0,0,.4); opacity: 0; pointer-events: none; transition: opacity .15s; }
+  .tip.on { opacity: 1; }
+  .dim { position: fixed; inset: 0; background: rgba(0,0,0,.18); display: none; pointer-events: none; }
+  .dim.on { display: block; }
+  .flag.hl { box-shadow: 0 0 0 3px light-dark(#fff, #1c1c1e), 0 0 0 6px var(--blue); }
+  .coach { position: fixed; right: 200px; top: 150px; width: 340px; padding: 18px 18px 14px; border-radius: 18px; background: var(--card);
+           -webkit-backdrop-filter: saturate(180%) blur(24px); backdrop-filter: saturate(180%) blur(24px);
+           box-shadow: 0 0 0 .5px var(--sep), 0 24px 48px -16px rgba(0,0,0,.35); display: none; }
+  .coach.on { display: block; }
+  .coach .no { font-size: 12px; font-weight: 600; color: var(--blue); }
+  .coach h3 { margin: 4px 0 0; font-size: 19px; font-weight: 700; letter-spacing: -0.022em; line-height: 1.25; }
+  .coach p { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+  .coach .demo { display: flex; gap: 6px; margin-top: 12px; padding: 10px; border-radius: 12px; background: var(--fill); }
+  .coach .demo span { border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600; background: #ff9500; color: #fff; }
+  .coach .demo span + span { background: rgba(30,30,32,.86); color: #64d2ff; }
+  .coach .foot { display: flex; align-items: center; gap: 8px; margin-top: 16px; }
+  .coach .dots { display: flex; gap: 5px; flex: 1; }
+  .coach .dots i { width: 6px; height: 6px; border-radius: 3px; background: var(--fill2, rgba(120,120,128,.3)); }
+  .coach .dots i.cur { width: 18px; background: var(--blue); }
+  .coach .skip { border: 0; background: none; color: var(--muted); font-size: 13px; height: 32px; padding: 0 8px; }
+  .coach .next { border: 0; border-radius: 999px; padding: 0 18px; height: 32px; font-size: 13px; font-weight: 600; background: var(--blue); color: #fff; }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }`;
 
   // ---------- Dựng khung ----------
@@ -88,11 +118,15 @@
   host.id = 'kep-sach-tab-root';
   host.style.cssText = 'all: initial; position: fixed; top: 0; right: 0; width: 0; height: 0; z-index: 2147483646; color-scheme: light dark;';
   const root = host.attachShadow({ mode: 'closed' });
-  root.innerHTML = `<style>${CSS}</style><div class="strip"></div><div class="card" role="dialog"></div><div class="toast" role="status"></div>`;
-  const strip = root.querySelector('.strip'), card = root.querySelector('.card'), toastEl = root.querySelector('.toast');
+  root.innerHTML = `<style>${CSS}</style><div class="dim"></div><div class="strip"></div><div class="card" role="dialog"></div><div class="coach" role="dialog" aria-label="Hướng dẫn"></div><div class="toast" role="status"></div><div class="tip" role="tooltip"></div>`;
+  const $r = (s) => root.querySelector(s);
+  const strip = $r('.strip'), card = $r('.card'), toastEl = $r('.toast'), tipEl = $r('.tip'), coach = $r('.coach'), dim = $r('.dim');
   document.documentElement.append(host);
 
   let D = null, open = null, pinned = false, hover = false, editing = false, timer = null;
+  let confirmKey = null;   // nhóm đang chờ xác nhận Kẹp (US-05 BR08)
+  let tour = 0;            // bước hướng dẫn đang hiện, 0 = không hiện (US-14)
+  const pageId = Math.random().toString(36).slice(2) + Date.now().toString(36);
 
   const h = (tag, props = {}, ...kids) => {
     const el = document.createElement(tag);
@@ -119,16 +153,45 @@
   const initial = (s) => ([...(s || '').trim()][0] || '•').toUpperCase();
   const ago = (ts) => { const m = Math.round((Date.now() - ts) / 60000);
     return m < 1 ? 'vừa xong' : m < 60 ? `${m} phút trước` : m < 1440 ? `${Math.round(m / 60)} giờ trước` : `${Math.round(m / 1440)} ngày trước`; };
-  function toast(msg) {
+  // Thông báo; có undo thì kèm nút Hoàn tác và giữ 8 giây, rê chuột vào thì tạm dừng đếm giờ (US-12)
+  function toast(msg, undo) {
     if (!msg) return;
-    toastEl.textContent = msg; toastEl.classList.add('on');
-    clearTimeout(toast.t); toast.t = setTimeout(() => toastEl.classList.remove('on'), 2200);
+    const ms = undo ? 8000 : 2200;
+    const kids = [h('span', {}, msg)];
+    if (undo) kids.push(h('button', { cls: 'undo', onclick: async () => { hideToast(); const r = await send(undo); toast(r?.toast); } }, 'Hoàn tác'));
+    toastEl.replaceChildren(...kids); toastEl.classList.add('on');
+    const arm = () => { clearTimeout(toast.t); toast.t = setTimeout(hideToast, ms); };
+    toastEl.onmouseenter = () => clearTimeout(toast.t); toastEl.onmouseleave = arm; arm();
   }
+  const hideToast = () => { clearTimeout(toast.t); toastEl.classList.remove('on'); };
   async function act(m) {
     const r = await send(m);
-    if (r?.toast) toast(r.toast);
+    if (r?.toast) toast(r.toast, r.undo);
     if (r?.open) { open = r.open; pinned = true; }
+    // Vẽ lại thẻ theo trạng thái mới, kể cả khi thao tác lỗi (không có dữ liệu nào đổi) để nút không bị khóa mãi (BUG-10)
+    if (D) drawCard();
   }
+
+  // Tooltip: hiện sau 0,4 giây rê chuột hoặc khi chọn bằng phím Tab, không tràn màn hình (US-02 BR08)
+  let tipT = null;
+  const hideTip = () => { clearTimeout(tipT); tipEl.classList.remove('on'); };
+  function showTip(el, text) {
+    if (el.isContentEditable) return; // đang sửa tên thì không che ô nhập (BUG-11)
+    tipEl.textContent = text; tipEl.classList.add('on');
+    const r = el.getBoundingClientRect(), w = tipEl.offsetWidth, ht = tipEl.offsetHeight;
+    let top = r.top - ht - 8; if (top < 8) top = r.bottom + 8;
+    tipEl.style.top = top + 'px';
+    tipEl.style.left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, innerWidth - w - 8)) + 'px';
+  }
+  function tip(el, text) {
+    el.setAttribute('aria-description', text);
+    el.addEventListener('mouseenter', () => { clearTimeout(tipT); tipT = setTimeout(() => showTip(el, text), 400); });
+    el.addEventListener('focus', () => showTip(el, text));
+    for (const ev of ['mouseleave', 'blur', 'mousedown']) el.addEventListener(ev, hideTip);
+    return el;
+  }
+  // Nút có tooltip; lock = khóa sau lần bấm đầu để không chạy 2 lần (BUG-07)
+  const btn = (label, cls, text, onclick, lock) => tip(h('button', { cls: 'btn ' + cls, onclick: (e) => { if (lock) e.currentTarget.disabled = true; hideTip(); onclick(e); } }, label), text);
 
   // ---------- Dữ liệu ----------
   async function load() {
@@ -164,20 +227,23 @@
       h('button', {
         cls: 'flag' + (it.key === open ? ' on' : ''), 'data-key': it.key, 'data-kind': it.kind, 'data-color': it.color,
         style: { '--c': COLORS[it.color] || COLORS.grey }, 'aria-label': `${it.title}, ${it.count}`,
-        onmouseenter: () => { if (!pinned) setOpen(it.key); },
-        onfocus: () => setOpen(it.key),
-        onclick: () => { const was = pinned && open === it.key; pinned = !was; setOpen(it.key); }
+        onmouseenter: () => { if (!pinned && !tour) setOpen(it.key); },
+        onfocus: () => { if (!tour) setOpen(it.key); },
+        onclick: () => { if (tour) return; const was = pinned && open === it.key; pinned = !was; setOpen(it.key); }
       }, h('span', { cls: 'i', 'aria-hidden': 'true' }, initial(it.raw ?? it.title)), // tên trống hiện '•' (US-01 BR03)
          h('span', { cls: 'lb' }, h('span', { cls: 'ft' }, it.title), h('span', { cls: 'fc' }, it.count)))
     ]).filter(Boolean));
-    strip.classList.toggle('ex', hover || !!open);
+    strip.classList.toggle('ex', hover || !!open || !!tour);
     drawCard();
+    if (tour) drawTour(); else maybeTour();
   }
 
   function setOpen(key) {
+    if (key !== open) confirmKey = null;
+    hideTip();
     open = key;
     strip.querySelectorAll('.flag').forEach((f) => f.classList.toggle('on', f.dataset.key === key));
-    strip.classList.toggle('ex', hover || !!open);
+    strip.classList.toggle('ex', hover || !!open || !!tour);
     drawCard();
   }
 
@@ -196,7 +262,7 @@
     });
   }
 
-  const closeBtn = () => h('button', { cls: 'x', 'aria-label': 'Đóng', onclick: () => { pinned = false; hover = false; setOpen(null); } }, '×');
+  const closeBtn = () => tip(h('button', { cls: 'x', 'aria-label': 'Đóng thẻ', onclick: () => { pinned = false; hover = false; setOpen(null); } }, '×'), 'Đóng thẻ');
   const icon = (t) => {
     const letter = h('span', { cls: 'ic lt', 'aria-hidden': 'true' }, initial(t.title));
     if (!t.favIconUrl || !/^(https?|data):/.test(t.favIconUrl)) return letter;
@@ -207,23 +273,34 @@
       onclick: live ? () => send({ type: 'activate', tabId: t.id }) : null },
     icon(t), h('span', { cls: 't' }, t.title || t.url || ''),
     marked ? h('span', { cls: 'mark' }, 'đang đọc') : null,
-    live ? h('button', { cls: 'rx', 'aria-label': 'Đóng tab', onclick: (e) => { e.stopPropagation(); send({ type: 'close', tabId: t.id }); } }, '×') : null);
+    live ? tip(h('button', { cls: 'rx', 'aria-label': 'Đóng tab này', onclick: (e) => { e.stopPropagation(); hideTip(); send({ type: 'close', tabId: t.id }); } }, '×'), 'Đóng tab này') : null);
 
   function groupPage(g) {
     const tabs = D.tabs.filter((t) => t.groupId === g.id);
     const markId = D.lastActive[g.id] ?? tabs[0]?.id;
     const marked = tabs.find((t) => t.id === markId);
-    const title = h('div', { cls: 'title', title: 'Nhấp đúp để đổi tên' }, g.title || 'Chưa đặt tên');
-    title.addEventListener('dblclick', () => editTitle(title, g));
+    const title = tip(h('div', { cls: 'title', tabindex: '0' }, g.title || 'Chưa đặt tên'), 'Nhấp đúp để đổi tên');
+    title.addEventListener('dblclick', () => { hideTip(); editTitle(title, g); });
     card.style.setProperty('--c', COLORS[g.color]);
+    const key = 'g:' + g.id;
+    const stash = () => { open = null; pinned = false; confirmKey = null; act({ type: 'stash', groupId: g.id }); };
+    // Nhóm từ 10 tab trở lên: hỏi xác nhận ngay trong thẻ (US-05 BR08)
+    const acts = confirmKey === key
+      ? h('div', { cls: 'confirm' }, h('b', {}, `Kẹp ${tabs.length} tab?`), h('p', {}, 'Các tab sẽ đóng, mở lại bất cứ lúc nào ở dấu trang mờ.'),
+          h('div', { cls: 'acts', style: { margin: '0' } },
+            h('button', { cls: 'btn primary', onclick: (e) => { e.currentTarget.disabled = true; stash(); } }, 'Kẹp'),
+            h('button', { cls: 'btn', onclick: () => { confirmKey = null; drawCard(); } }, 'Hủy')))
+      : h('div', { cls: 'acts' },
+          btn('Đọc', 'primary', 'Mở nhóm này, gấp các nhóm khác và quay về tab đang đọc', () => act({ type: 'read', groupId: g.id })),
+          btn('Kẹp', '', 'Đóng các tab và cất nhóm lại. Mở lại bất cứ lúc nào ở dấu trang mờ',
+            () => { if (tabs.length >= 10) { confirmKey = key; drawCard(); } else stash(); }, tabs.length < 10),
+          btn('Bỏ nhóm', '', 'Hủy nhóm, các tab vẫn giữ nguyên', () => { open = null; pinned = false; act({ type: 'ungroup', groupId: g.id }); }, true));
     return [
       h('div', { cls: 'ch' },
-        h('button', { cls: 'bm', 'aria-label': 'Đổi màu', title: 'Đổi màu', onclick: () => send({ type: 'color', groupId: g.id }) }),
+        tip(h('button', { cls: 'bm', 'aria-label': 'Đổi màu nhóm', onclick: () => send({ type: 'color', groupId: g.id }) }), 'Đổi màu nhóm'),
         h('div', { cls: 'hd' }, title, h('div', { cls: 'meta' }, `${tabs.length} tab${marked ? ' · dừng ở: ' + (marked.title || marked.url) : ''}`)),
         closeBtn()),
-      h('div', { cls: 'acts' },
-        h('button', { cls: 'btn primary', onclick: () => act({ type: 'read', groupId: g.id }) }, 'Đọc'),
-        h('button', { cls: 'btn', onclick: () => { open = null; pinned = false; act({ type: 'stash', groupId: g.id }); } }, 'Kẹp lại')),
+      acts,
       h('ul', { cls: 'rows live' }, tabs.map((t) => row(t, t.id === markId, true)))
     ];
   }
@@ -239,8 +316,9 @@
       mark ? h('div', { cls: 'meta', style: { 'margin-top': '12px' } }, `Dừng ở "${mark.title || mark.url}" · ${pct}%`) : null, // BUG-05
       h('div', { cls: 'prog' }, h('i', { style: { width: pct + '%' } })),
       h('div', { cls: 'acts' },
-        h('button', { cls: 'btn primary', onclick: (e) => { e.currentTarget.disabled = true; open = null; pinned = false; act({ type: 'restore', savedAt: b.savedAt }); } }, 'Đọc tiếp'),
-        h('button', { cls: 'btn', onclick: () => { open = null; pinned = false; act({ type: 'remove', savedAt: b.savedAt }); } }, 'Bỏ')),
+        btn('Đọc tiếp', 'primary', 'Mở lại cả nhóm và cuộn về chỗ đang đọc', () => { open = null; pinned = false; act({ type: 'restore', savedAt: b.savedAt }); }, true),
+        btn('Bỏ nhóm', '', 'Mở lại các tab dạng rời, không gom nhóm', () => { open = null; pinned = false; act({ type: 'unstash', savedAt: b.savedAt }); }, true),
+        btn('Xóa', 'danger', 'Xóa hẳn nhóm này. Có 8 giây để hoàn tác', () => { open = null; pinned = false; act({ type: 'remove', savedAt: b.savedAt }); }, true)),
       h('ul', { cls: 'rows' }, b.tabs.map((p, i) => row(p, i === b.markIndex, false)))
     ].filter(Boolean);
   }
@@ -252,9 +330,49 @@
       h('div', { cls: 'ch' }, h('span', { cls: 'bm', style: { background: '#8e8e93' }, 'aria-hidden': 'true' }),
         h('div', { cls: 'hd' }, h('div', { cls: 'title' }, 'Trang rời'), h('div', { cls: 'meta' }, `${l.length} tab chưa thuộc nhóm nào`)),
         closeBtn()),
-      h('div', { cls: 'acts' }, h('button', { cls: 'btn primary', onclick: () => act({ type: 'gather' }) }, 'Gom thành nhóm')),
+      h('div', { cls: 'acts' }, btn('Gom thành nhóm', 'primary', 'Gom các tab rời thành một nhóm mới', () => act({ type: 'gather' }), true)),
       h('ul', { cls: 'rows live' }, l.map((t) => row(t, false, true)))
     ];
+  }
+
+  // ---------- Hướng dẫn lần đầu (US-14) ----------
+  const TOUR = [
+    { focus: 'live', title: 'Mỗi nhóm tab là một dấu trang', body: 'Các dấu trang dính ở mép phải mọi trang web. Rê chuột vào để xem các tab bên trong, bấm để ghim lại.' },
+    { focus: 'live', title: 'Kẹp: cất nhóm lại cho gọn', body: 'Các tab sẽ đóng, nhóm được cất lại. Không mất tab nào, và lỡ tay thì luôn có Hoàn tác.', demo: ['Kẹp', 'Hoàn tác'] },
+    { focus: 'stashed', title: 'Nhóm đã kẹp nằm ở dấu trang mờ', body: 'Bấm Đọc tiếp để mở lại đúng chỗ đang đọc. Muốn hủy nhóm mà giữ tab thì bấm Bỏ nhóm.', demo: ['Đọc tiếp', 'Bỏ nhóm'] }
+  ];
+  let claiming = false;
+  async function maybeTour() {
+    // Không hiện khi dải đang ẩn hoặc trang đang toàn màn hình (US-14 EC03, EC04)
+    if (tour || claiming || !D || D.hidden || document.fullscreenElement) return;
+    claiming = true;
+    const r = await send({ type: 'onboardClaim', pageId });
+    claiming = false;
+    if (r?.show && !tour) { tour = 1; open = null; pinned = false; hover = false; draw(); }
+  }
+  function endTour() {
+    tour = 0; coach.classList.remove('on'); dim.classList.remove('on');
+    strip.querySelectorAll('.flag.hl').forEach((f) => f.classList.remove('hl'));
+    send({ type: 'onboardDone' }); draw();
+  }
+  function drawTour() {
+    const st = TOUR[tour - 1];
+    const flags = [...strip.querySelectorAll('.flag')];
+    const target = flags.find((f) => f.dataset.kind === st.focus) || flags.find((f) => f.dataset.kind === 'live') || flags[0];
+    flags.forEach((f) => f.classList.toggle('hl', f === target));
+    dim.classList.add('on');
+    coach.replaceChildren(
+      h('div', { cls: 'no' }, `Bước ${tour}/3`), h('h3', {}, st.title), h('p', {}, st.body),
+      st.demo ? h('div', { cls: 'demo', 'aria-hidden': 'true' }, h('span', {}, st.demo[0]), h('span', {}, st.demo[1])) : null,
+      h('div', { cls: 'foot' },
+        h('div', { cls: 'dots', 'aria-hidden': 'true' }, [1, 2, 3].map((n) => h('i', { cls: n === tour ? 'cur' : '' }))),
+        tour < 3 ? h('button', { cls: 'skip', onclick: endTour }, 'Bỏ qua') : null,
+        h('button', { cls: 'next', onclick: () => { if (tour < 3) { tour++; drawTour(); } else endTour(); } }, tour < 3 ? 'Tiếp' : 'Xong')));
+    coach.classList.add('on');
+    requestAnimationFrame(() => {
+      const top = target ? target.getBoundingClientRect().top - 20 : 150;
+      coach.style.top = Math.max(12, Math.min(top, innerHeight - coach.offsetHeight - 12)) + 'px';
+    });
   }
 
   function editTitle(el, g) {
@@ -290,7 +408,7 @@
 
   // Trang web vào toàn màn hình (video, trò chơi): tạm ẩn dải. F11 không kích hoạt sự kiện này (US-11 BR04, BR05)
   document.addEventListener('fullscreenchange', () => {
-    if (document.fullscreenElement) { pinned = false; hover = false; open = null; host.style.display = 'none'; }
+    if (document.fullscreenElement) { pinned = false; hover = false; open = null; hideTip(); host.style.display = 'none'; }
     else if (D) draw();
   });
 
