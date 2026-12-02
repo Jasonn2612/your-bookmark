@@ -59,6 +59,8 @@ Các nhóm đã kẹp vẫn được giữ nguyên.
 **Lỡ tay?** Ngay sau khi Kẹp, Bỏ nhóm hay Xóa, góc dưới màn hình có nút **Hoàn tác** trong 8 giây. Các nhóm đã kẹp luôn nằm ở dấu trang mờ và ở trang Kệ sách.
 
 ## Quyền riêng tư
+Xem đầy đủ tại [PRIVACY.md](PRIVACY.md).
+
 - Mọi dữ liệu (danh sách nhóm đã kẹp, lịch sử trang đã xem để nhớ chỗ đọc) **chỉ lưu trên máy bạn**, không gửi đi đâu, không đồng bộ sang máy khác.
 - Extension xin quyền đọc mọi trang web chỉ để hiện dải dấu trang và ghi nhớ vị trí cuộn.
 
