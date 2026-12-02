@@ -75,6 +75,7 @@ Gặp lỗi khác? Tạo một **Issue** trên trang GitHub này, kèm ảnh ch�
 ## Phiên bản
 | Phiên bản | Thay đổi |
 |---|---|
+| 2.3.3 | Icon mới, chuẩn bị đăng Chrome Web Store |
 | 2.3.2 | Sau phản hồi người dùng thử: "Bỏ" giờ là **Bỏ nhóm, giữ tab**; thêm **Xóa** có Hoàn tác; Hoàn tác cho Kẹp và Bỏ nhóm; hỏi lại khi kẹp từ 10 tab; trang **Kệ sách** (không còn rơi vào tab trống sau khi kẹp nhóm cuối); hướng dẫn lần đầu; tooltip cho mọi nút; menu chuột phải icon; sửa lỗi bấm Kẹp 2 lần |
 | 2.2.0 | Sửa lỗi mất nhóm khi thao tác chồng nhau, dải không chết sau khi cập nhật, Đọc tiếp không dừng giữa chừng |
 | 2.1.0 | Nhớ tab đang đọc qua lần tắt mở trình duyệt, tự ẩn khi toàn màn hình |
